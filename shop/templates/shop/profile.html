@@ -1,0 +1,90 @@
+{% extends 'shop/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 50px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 0 20px;">
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #f0f0f0;">
+
+        <div style="display: flex; align-items: center; border-bottom: 2px solid #f8f9fa; padding-bottom: 20px; margin-bottom: 30px;">
+            <div style="width: 60px; height: 60px; background: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin-right: 20px;">
+                {{ user.email|slice:":1"|upper }}
+            </div>
+            <div>
+                <h2 style="margin: 0; color: #2c3e50; font-size: 24px;">Your Profile</h2>
+                <p style="margin: 5px 0 0; color: #7f8c8d;">Welcome, {{ user.first_name|default:user.username }}!</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+            <div style="background: #fdfdfd; padding: 20px; border-radius: 12px; border: 1px solid #f1f1f1;">
+                <p style="margin: 0; color: #95a5a6; font-size: 14px; text-transform: uppercase;">Email Address</p>
+                <p style="margin: 5px 0 0; color: #34495e; font-weight: 600;">{{ user.email }}</p>
+            </div>
+            <div style="background: #fdfdfd; padding: 20px; border-radius: 12px; border: 1px solid #f1f1f1;">
+                <p style="margin: 0; color: #95a5a6; font-size: 14px; text-transform: uppercase;">Full Name</p>
+                <p style="margin: 5px 0 0; color: #34495e; font-weight: 600;">
+                    {% if user.first_name %}
+                        {{ user.first_name }} {{ user.last_name }}
+                    {% else %}
+                        Not Set
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px; color: #2c3e50; font-size: 20px; display: flex; align-items: center;">
+            <span style="margin-right: 10px;">📦</span> Your Orders
+        </h3>
+
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; min-width: 500px;">
+                <thead>
+                    <tr style="background: #f8f9fa; text-align: left;">
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #7f8c8d;">Order ID</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #7f8c8d;">Date</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #7f8c8d;">Total Amount</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #7f8c8d;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr style="transition: 0.3s hover; border-bottom: 1px solid #f1f1f1;">
+                        <td style="padding: 15px; font-weight: bold; color: #3498db;">#{{ order.id }}</td>
+                        <td style="padding: 15px; color: #34495e;">{{ order.created_at|date:"d M, Y" }}</td>
+                        <td style="padding: 15px; color: #34495e;">৳ {{ order.total_amount }}</td>
+                        <td style="padding: 15px;">
+                            {% if order.status == 'Completed' %}
+                                <span style="background: #d4edda; color: #155724; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">Completed</span>
+                            {% elif order.status == 'Pending' %}
+                                <span style="background: #fff3cd; color: #856404; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">Pending</span>
+                            {% else %}
+                                <span style="background: #e3f2fd; color: #0d47a1; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">{{ order.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" style="padding: 40px; text-align: center; color: #bdc3c7; font-style: italic;">
+                            You haven't placed any orders yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px; border-top: 1px solid #eee; padding-top: 25px;">
+            <a href="{% url 'edit_profile' %}" style="text-decoration: none; color: #2ecc71; font-weight: 600; font-size: 15px; display: flex; align-items: center;">
+                <span style="margin-right: 5px;">👤</span> Edit Profile
+            </a>
+            <a href="{% url 'change_password' %}" style="text-decoration: none; color: #3498db; font-weight: 600; font-size: 15px; display: flex; align-items: center;">
+                <span style="margin-right: 5px;">🔑</span> Change Password
+            </a>
+            <a href="{% url 'logout' %}" style="text-decoration: none; color: #e74c3c; font-weight: 600; font-size: 15px; display: flex; align-items: center;">
+                <span style="margin-right: 5px;">🚪</span> Logout
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

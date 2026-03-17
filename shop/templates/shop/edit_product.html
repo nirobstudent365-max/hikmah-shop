@@ -1,0 +1,53 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; font-family: 'Segoe UI', Arial, sans-serif; border: 1px solid #ddd; padding: 30px; border-radius: 12px; background-color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+    
+    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 10px;">Edit Product</h2>
+    <p style="text-align: center; color: #7f8c8d; font-size: 14px;">Update your product name, price, stock, or description here</p>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label style="font-weight: bold; color: #34495e;">Product Name:</label><br>
+        <input type="text" name="name" value="{{ product.name }}" required style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;"><br>
+
+        <label style="font-weight: bold; color: #34495e;">Category:</label><br>
+        <select name="category" required style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; background-color: white;">
+            {% for cat in categories %}
+                <option value="{{ cat.id }}" {% if cat.id == product.category.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select><br>
+
+        <div style="display: flex; gap: 15px;">
+            <div style="flex: 1;">
+                <label style="font-weight: bold; color: #34495e;">Price (৳):</label><br>
+                <input type="number" name="price" step="0.01" value="{{ product.price }}" required style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            <div style="flex: 1;">
+                <label style="font-weight: bold; color: #34495e;">Stock Quantity:</label><br>
+                <input type="number" name="stock" value="{{ product.stock }}" required style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <label style="font-weight: bold; color: #34495e;">Current Image:</label><br>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px; margin: 10px 0; border: 1px solid #ddd;">
+        {% endif %}
+        <br>
+
+        <label style="font-weight: bold; color: #34495e;">Upload New Image (Optional):</label><br>
+        <input type="file" name="image" accept="image/*" style="margin: 10px 0;"><br>
+
+        <label style="font-weight: bold; color: #34495e;">Product Description:</label><br>
+        <textarea name="description" rows="4" style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; resize: vertical;">{{ product.description }}</textarea><br>
+
+        <button type="submit" style="width: 100%; background: #007bff; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s;">Update Product Info</button>
+    </form>
+
+    <div style="margin-top: 20px; text-align: center; border-top: 1px solid #eee; padding-top: 15px;">
+        <a href="{% url 'vendor_dashboard' %}" style="text-decoration: none; color: #666;">Cancel and Go Back</a>
+    </div>
+</div>
+{% endblock %}

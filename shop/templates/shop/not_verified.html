@@ -1,0 +1,66 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Access Denied | HIKMAH.@N@S{% endblock %}
+
+{% block content %}
+<div class="container" style="min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+    <div class="row justify-content-center w-100">
+        <div class="col-md-6 col-lg-5">
+            <div class="card border-0 shadow-lg text-center" style="border-radius: 20px; overflow: hidden;">
+                <div style="height: 6px; background: linear-gradient(90deg, #ff416c, #ff4b2b);"></div>
+                
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-user-shield text-danger" style="font-size: 80px; opacity: 0.9;"></i>
+                    </div>
+
+                    <h2 class="fw-bold text-dark mb-3">Verification Pending</h2>
+                    
+                    <div class="alert alert-warning border-0" style="background-color: #fff3cd; color: #856404; border-radius: 12px;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Important:</strong> {{ message }}
+                    </div>
+
+                    <p class="text-muted px-3">
+                        Your vendor account is currently under review by our administration team. 
+                        We ensure all our partners are verified for a secure shopping experience. 
+                        Please check back in 24-48 hours.
+                    </p>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-primary btn-lg shadow-sm" style="border-radius: 10px; background: #1b1eb5; border: none;">
+                            <i class="fas fa-home me-2"></i> Back to Homepage
+                        </a>
+                        <a href="{% url 'help_centre' %}" class="btn btn-outline-secondary btn-md border-0">
+                            Contact Support
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light py-3 border-0">
+                    <small class="text-muted">Status: <span class="badge rounded-pill bg-danger">Pending Approval</span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    /* একটু বাউন্স অ্যানিমেশন */
+    .fa-user-shield {
+        animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+        40% {transform: translateY(-10px);}
+        60% {transform: translateY(-5px);}
+    }
+
+    body {
+        background-color: #f4f7f6;
+    }
+</style>
+{% endblock %}

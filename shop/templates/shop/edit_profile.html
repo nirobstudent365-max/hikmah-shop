@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 p-4" style="border-radius: 15px;">
+                <h3 class="text-center mb-4 fw-bold" style="color: #2c3e50;">Update Profile</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">First Name</label>
+                        <input type="text" name="first_name" class="form-control form-control-lg"
+                               value="{{ user.first_name }}" placeholder="Enter first name" style="font-size: 15px; border-radius: 10px;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Last Name</label>
+                        <input type="text" name="last_name" class="form-control form-control-lg"
+                               value="{{ user.last_name }}" placeholder="Enter last name" style="font-size: 15px; border-radius: 10px;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email" name="email" class="form-control form-control-lg"
+                               value="{{ user.email }}" placeholder="example@mail.com" style="font-size: 15px; border-radius: 10px;">
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm" style="border-radius: 10px; background-color: #91110d; border: none;">
+                            Save Changes
+                        </button>
+                        <a href="{% url 'profile' %}" class="btn btn-light w-100 mt-2 py-2 fw-semibold" style="border-radius: 10px; color: #6c757d;">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

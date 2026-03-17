@@ -1,0 +1,76 @@
+{% extends 'shop/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div style="max-width: 700px; margin: 50px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; border: 1px solid #ddd; padding: 30px; border-radius: 12px; background-color: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+
+    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 10px;">Add New Product</h2>
+    <p style="text-align: center; color: #7f8c8d; font-size: 14px;">List a new item to your store inventory</p>
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <h4 style="color: #27ae60; border-bottom: 2px solid #27ae60; padding-bottom: 5px;">General Information</h4>
+
+        <div style="margin-bottom: 15px;">
+            {{ form.as_p }}
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <h4 style="color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 5px;">Product Gallery (Add multiple images)</h4>
+
+        <div style="background: #f4f7f6; padding: 15px; border-radius: 8px; margin-top: 15px;">
+            {{ formset.management_form }}
+            {% for f in formset %}
+                <div style="border-bottom: 1px solid #ddd; padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                    <span style="font-weight: bold; color: #555;">Image {{ forloop.counter }}:</span>
+                    {{ f.image }}
+                    {% if f.can_delete %}
+                        <span style="font-size: 12px; color: #e74c3c; margin-left: auto;">Remove: {{ f.DELETE }}</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <button type="submit" style="flex: 2; background: #27ae60; color: white; padding: 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 18px; transition: 0.3s;">
+                Upload Product
+            </button>
+            <a href="{% url 'vendor_dashboard' %}" style="flex: 1; text-align: center; background: #95a5a6; color: white; padding: 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; display: flex; align-items: center; justify-content: center;">
+                Go Back
+            </a>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Dynamic Form Styling */
+    input[type="text"], input[type="number"], select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+    label {
+        font-weight: bold;
+        color: #34495e;
+        display: block;
+        margin-top: 10px;
+    }
+    .helptext {
+        font-size: 11px;
+        color: #7f8c8d;
+        display: block;
+        margin-top: 3px;
+    }
+    button:hover {
+        background-color: #219150 !important;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}

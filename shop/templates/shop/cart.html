@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 50px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h2 style="border-bottom: 3px solid #91110d; padding-bottom: 15px; color: #333; font-weight: 700;">Your Shopping Cart 🛒</h2>
+
+    {% if cart_items %}
+        <div class="table-responsive">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <thead>
+                    <tr style="background: #f8f9fa; text-align: left;">
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #555;">Product</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #555;">Quantity</th>
+                        <th style="padding: 15px; border-bottom: 2px solid #dee2e6; color: #555;">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; color: #333; font-weight: 500;">{{ item.product.name }}</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; color: #666;">{{ item.quantity }} pcs</td>
+                        <td style="padding: 15px; border-bottom: 1px solid #eee; color: #333; font-weight: 600;">৳ {{ item.total_price }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px; text-align: right; padding-top: 20px; border-top: 2px solid #f1f1f1;">
+            <h3 style="color: #91110d; font-weight: 800; margin-bottom: 15px;">Total Amount: ৳ {{ total }}</h3>
+            <div style="display: flex; justify-content: flex-end; gap: 15px;">
+                <a href="{% url 'home' %}" style="display: inline-block; background: #f8f9fa; color: #555; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid #ddd;">Continue Shopping</a>
+                <a href="{% url 'order' %}" style="display: inline-block; background: #28a745; color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3); transition: 0.3s;">Complete Order</a>
+            </div>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 60px 20px;">
+            <div style="font-size: 60px; margin-bottom: 20px;">🛍️</div>
+            <h4 style="color: #333; font-weight: 600;">Your cart is currently empty</h4>
+            <p style="color: #888; margin-bottom: 25px;">Looks like you haven't added anything to your cart yet.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary" style="background: #91110d; border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; text-decoration: none; color: white;">Start Shopping Now &raquo;</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

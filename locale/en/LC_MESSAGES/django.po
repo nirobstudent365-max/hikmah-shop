@@ -1,0 +1,353 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-10 14:30+0800\n"
+"PO-Revision-Date: 2026-03-08 19:00+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\my_ecommerce\settings.py:89
+msgid "Bengali"
+msgstr "Bengali"
+
+#: .\my_ecommerce\settings.py:90
+msgid "English"
+msgstr "English"
+
+#: .\shop\templates\shop\add_product.html:7
+msgid "নতুন পণ্য যোগ করুন"
+msgstr "Add New Product"
+
+#: .\shop\templates\shop\add_product.html:8
+msgid "আপনার দোকানের জন্য নতুন আইটেমটি লিস্টিং করুন"
+msgstr "List the new item for your store"
+
+#: .\shop\templates\shop\add_product.html:14
+#, fuzzy
+#| msgid "াধারণ তথ্যস"
+msgid "সাধারণ তথ্য"
+msgstr "General Information"
+
+#: .\shop\templates\shop\add_product.html:22
+#, fuzzy
+#| msgid "পাসওয়ার্ড পরিবর্তন করুন"
+msgid "পণ্য গ্যালারি (একাধিক ছবি যোগ করুন)"
+msgstr "Change Password"
+
+#: .\shop\templates\shop\add_product.html:28
+#, fuzzy
+#| msgid "টি"
+msgid "ছবি"
+msgstr "Item(s)"
+
+#: .\shop\templates\shop\add_product.html:31
+msgid "মুছে ফেলুন"
+msgstr "Delete"
+
+#: .\shop\templates\shop\add_product.html:39
+#, fuzzy
+#| msgid "প্রোফাইল আপডেট করুন"
+msgid "পণ্যটি আপলোড করুন"
+msgstr "Update Profile"
+
+#: .\shop\templates\shop\add_product.html:42
+msgid "ফিরে যান"
+msgstr "Go Back "
+
+#: .\shop\templates\shop\base.html:7
+msgid "আপনার বিশ্বস্ত অনলাইন শপ"
+msgstr "Your Trusted Online Shop"
+
+#: .\shop\templates\shop\base.html:93
+msgid "হোম"
+msgstr "Home"
+
+#: .\shop\templates\shop\base.html:96
+msgid "হেল্প সেন্টার"
+msgstr "Help Center"
+
+#: .\shop\templates\shop\base.html:101
+msgid "ট্র্যাক_অর্ডার"
+msgstr "track_order"
+
+#: .\shop\templates\shop\base.html:117
+msgid "হ্যালো"
+msgstr "Hello"
+
+#: .\shop\templates\shop\base.html:122
+msgid "আমার প্রোফাইল"
+msgstr "My Profile"
+
+#: .\shop\templates\shop\base.html:130
+msgid "Vendor Dashboard"
+msgstr ""
+
+#: .\shop\templates\shop\base.html:135
+msgid "Add Product"
+msgstr ""
+
+#: .\shop\templates\shop\base.html:142
+msgid "Become a Vendor"
+msgstr ""
+
+#: .\shop\templates\shop\base.html:150 .\shop\templates\shop\profile.html:83
+msgid "লগআউট"
+msgstr "Logout"
+
+#: .\shop\templates\shop\base.html:157
+msgid "লগইন"
+msgstr "Login"
+
+#: .\shop\templates\shop\base.html:173
+msgid "সর্বস্বত্ব সংরক্ষিত।"
+msgstr "All Rights Reserved."
+
+#: .\shop\templates\shop\edit_profile.html:9
+msgid "প্রোফাইল আপডেট করুন"
+msgstr "Update Profile"
+
+#: .\shop\templates\shop\edit_profile.html:13
+msgid "প্রথম নাম"
+msgstr "First Name"
+
+#: .\shop\templates\shop\edit_profile.html:17
+msgid "শেষ নাম"
+msgstr "Last Name"
+
+#: .\shop\templates\shop\edit_profile.html:21
+msgid "ইমেইল"
+msgstr "Email"
+
+#: .\shop\templates\shop\edit_profile.html:24
+msgid "সেভ করুন"
+msgstr "Save Changes"
+
+#: .\shop\templates\shop\edit_profile.html:25
+msgid "বাতিল"
+msgstr "Cancel"
+
+#: .\shop\templates\shop\index.html:101
+msgid "NIROB.COM-এ আপনার পছন্দের পণ্য খুঁজুন"
+msgstr "Find your favorite products at NIROB.COM"
+
+#: .\shop\templates\shop\index.html:106
+msgid "পণ্যের নাম লিখে সার্চ দিন..."
+msgstr "Search products by name..."
+
+#: .\shop\templates\shop\index.html:107
+msgid "খুঁজুন"
+msgstr "Search"
+
+#: .\shop\templates\shop\index.html:118
+msgid "ক্যাটাগরি সমূহ"
+msgstr "Categories"
+
+#: .\shop\templates\shop\index.html:121
+msgid "সকল পণ্য"
+msgstr "All Products"
+
+#: .\shop\templates\shop\index.html:132
+msgid "সর্টিং করুন"
+msgstr "Sort By"
+
+#: .\shop\templates\shop\index.html:135
+msgid "ডিফল্ট"
+msgstr "Default"
+
+#: .\shop\templates\shop\index.html:136
+msgid "দাম: কম থেকে বেশি"
+msgstr "Price: Low to High"
+
+#: .\shop\templates\shop\index.html:137
+msgid "দাম: বেশি থেকে কম"
+msgstr "Price: High to Low"
+
+#: .\shop\templates\shop\index.html:152
+msgid "ছবি নেই"
+msgstr "No Image Available"
+
+#: .\shop\templates\shop\index.html:169
+msgid "স্টকে আছে"
+msgstr "In Stock"
+
+#: .\shop\templates\shop\index.html:169
+#, fuzzy
+#| msgid "টি"
+msgid "টি"
+msgstr "Item(s)"
+
+#: .\shop\templates\shop\index.html:173
+msgid "কার্টে যোগ করুন"
+msgstr "Add to Cart"
+
+#: .\shop\templates\shop\index.html:175
+msgid "সরাসরি অর্ডার"
+msgstr "Order Now"
+
+#: .\shop\templates\shop\index.html:178
+msgid "স্টক আউট"
+msgstr "Stock Out"
+
+#: .\shop\templates\shop\index.html:179
+msgid "স্টক নেই"
+msgstr "Out of Stock"
+
+#: .\shop\templates\shop\index.html:188
+msgid "দুঃখিত, কোনো পণ্য পাওয়া যায়নি!"
+msgstr "Sorry, no products found!"
+
+#: .\shop\templates\shop\index.html:189
+msgid "সব পণ্য দেখুন"
+msgstr "View All Products"
+
+#: .\shop\templates\shop\profile.html:12
+msgid "আপনার প্রোফাইল"
+msgstr "Your Profile"
+
+#: .\shop\templates\shop\profile.html:13
+msgid "স্বাগতম"
+msgstr "Welcome"
+
+#: .\shop\templates\shop\profile.html:19
+msgid "ইমেইল অ্যাড্রেস"
+msgstr "Email Address"
+
+#: .\shop\templates\shop\profile.html:23
+msgid "পুরো নাম"
+msgstr "Full Name"
+
+#: .\shop\templates\shop\profile.html:28
+msgid "সেট করা নেই"
+msgstr "Not Set"
+
+#: .\shop\templates\shop\profile.html:35
+msgid "আপনার অর্ডারসমূহ"
+msgstr "Your Orders"
+
+#: .\shop\templates\shop\profile.html:42
+msgid "অর্ডার আইডি"
+msgstr "Order ID"
+
+#: .\shop\templates\shop\profile.html:43
+msgid "তারিখ"
+msgstr "Date"
+
+#: .\shop\templates\shop\profile.html:44
+msgid "মোট টাকা"
+msgstr "Total Amount"
+
+#: .\shop\templates\shop\profile.html:45
+msgid "অবস্থা"
+msgstr "Status"
+
+#: .\shop\templates\shop\profile.html:56
+msgid "সফল"
+msgstr "Completed"
+
+#: .\shop\templates\shop\profile.html:58
+msgid "অপেক্ষমান"
+msgstr "Pending"
+
+#: .\shop\templates\shop\profile.html:67
+msgid "আপনি এখনও কোনো অর্ডার করেননি।"
+msgstr "You haven't placed any orders yet."
+
+#: .\shop\templates\shop\profile.html:77
+msgid "প্রোফাইল এডিট করুন"
+msgstr "Edit Profile"
+
+#: .\shop\templates\shop\profile.html:80
+msgid "পাসওয়ার্ড পরিবর্তন করুন"
+msgstr "Change Password"
+
+#: .\shop\templates\shop\register_vendor.html:10
+msgid "Register as a Vendor"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:13
+msgid ""
+"Start your business on NIROB.COM today by providing your store information"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:37
+msgid "Store Name"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:40
+msgid "Enter store name"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:44
+msgid "Information About Store"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:47
+msgid "Enter store Information"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:53
+msgid "Complete Registration"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:58
+msgid "By registering, you agree to our"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:59
+msgid "Vendor Policy"
+msgstr ""
+
+#: .\shop\templates\shop\register_vendor.html:62
+msgid "Go Back to Home"
+msgstr ""
+
+#~ msgid "বিক্রেতা ড্যাশবোর্ড"
+#~ msgstr "Vendor Dashboard"
+
+#~ msgid "আপনার বিশ্বস্ত অনলাইন শপ। মানসম্মত পণ্য ও দ্রুত ডেলিভারি আমাদের প্রতিশ্রুতি।"
+#~ msgstr ""
+#~ "Your trusted online shop. Quality products and fast delivery is our "
+#~ "promise."
+
+msgid "Track Your Order"
+msgstr "হোঅর্ডার ট্র্যাক করুন"
+
+
+msgid "Order ID"
+msgstr "অর্ডার আইডি"
+
+msgid "Track Now"
+msgstr "ট্র্যাক করুন"
+
+msgid "Back to Home"
+msgstr "হোমপেজে ফিরে যান"
+
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

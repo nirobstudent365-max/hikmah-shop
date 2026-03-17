@@ -1,0 +1,113 @@
+{% extends 'shop/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="container py-5">
+    <div style="max-width: 600px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; border: 1px solid #f0f0f0;">
+
+        <div style="text-align: center; margin-bottom: 35px;">
+            <div style="font-size: 50px; margin-bottom: 10px;">🏪</div>
+            <h2 style="color: #5a1818; margin-bottom: 10px; font-weight: bold; letter-spacing: -0.5px;">
+                Register as a Vendor
+            </h2>
+            <p style="color: #6c757d; font-size: 15px; line-height: 1.5;">
+                Start your business on HIKMAH SHOP today by providing your store details below.
+            </p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert" style="border-radius: 10px;">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger" style="border-radius: 10px;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #444; font-size: 14px;">
+                    {{ field.label }}
+                </label>
+
+                <div class="input-wrapper">
+                    {{ field }}
+                </div>
+
+                {% if field.help_text %}
+                    <small style="color: #888; font-size: 12px; display: block; margin-top: 5px;">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        <small style="color: #dc3545; font-size: 13px; display: block; margin-top: 5px;">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" style="width: 100%; background: #5a1818; color: white; padding: 15px; border: none; border-radius: 10px; cursor: pointer; font-size: 17px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(90, 24, 24, 0.2); margin-top: 10px;">
+                Complete Registration
+            </button>
+
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #f1f1f1;">
+                <p style="font-size: 13px; color: #999; margin-bottom: 12px;">
+                    By registering, you agree to our
+                    <a href="#" style="color: #5a1818; text-decoration: none; font-weight: 600;">Vendor Policy</a>.
+                </p>
+                <a href="{% url 'home' %}" style="color: #6c757d; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s;" onmouseover="this.style.color='#5a1818'" onmouseout="this.style.color='#6c757d'">
+                    ← Back to Home
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Dynamic Django Form Field Styling */
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    textarea,
+    select {
+        width: 100% !important;
+        padding: 12px 15px !important;
+        border: 1px solid #e0e0e0 !important;
+        border-radius: 10px !important;
+        outline: none !important;
+        transition: all 0.3s ease !important;
+        font-size: 15px !important;
+        background-color: #f9f9f9 !important;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #5a1818 !important;
+        background-color: #fff !important;
+        box-shadow: 0 0 0 4px rgba(90, 24, 24, 0.05) !important;
+    }
+
+    button:hover {
+        background: #421111 !important;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(90, 24, 24, 0.3) !important;
+    }
+
+    /* File Input Styling */
+    input[type="file"] {
+        background: transparent !important;
+        border: 1px dashed #ccc !important;
+        padding: 10px !important;
+    }
+</style>
+{% endblock %}

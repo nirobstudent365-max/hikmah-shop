@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - HIKMAH.@N@S</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .register-card {
+            max-width: 450px;
+            margin-top: 50px;
+            border: none;
+            border-radius: 15px;
+        }
+        .btn-primary {
+            background-color: #91110d;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #7a0d17;
+        }
+        /* Django form styling */
+        p label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="card shadow register-card mx-auto">
+            <div class="card-body p-4">
+                <h2 class="text-center fw-bold mb-4" style="color: #91110d;">Create Account</h2>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger p-2 small">
+                            Please correct the errors below.
+                        </div>
+                    {% endif %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">Sign Up</button>
+                </form>
+
+                <hr class="my-4">
+
+                <p class="text-center text-muted">
+                    Already have an account?
+                    <a href="{% url 'login' %}" class="text-decoration-none fw-bold" style="color: #91110d;">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'home' %}" class="text-decoration-none text-muted small">← Back to Homepage</a>
+        </div>
+    </div>
+</body>
+</html>

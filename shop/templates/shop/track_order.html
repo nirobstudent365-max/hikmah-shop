@@ -1,0 +1,102 @@
+{% extends 'shop/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<style>
+    .tracking-card { border-radius: 20px; border: none; }
+    .status-badge { padding: 8px 15px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; }
+    .table-container { background: white; border-radius: 15px; padding: 20px; }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-7">
+            <div class="card tracking-card shadow-lg overflow-hidden">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <i class="fas fa-truck-moving fa-3x mb-3"></i>
+                    <h3 class="fw-bold">🚚 Track Order</h3>
+                    <p class="mb-0 small">Enter your Order ID to see the current status</p>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{% url 'Track_Order' %}" method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Order ID</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-2"><i class="fas fa-hashtag"></i></span>
+                                <input type="text" name="order_id" class="form-control form-control-lg border-2 shadow-none"
+                                       placeholder="e.g. 12345" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm">
+                            <i class="fas fa-search me-2"></i> Track Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <h4 class="fw-bold mb-4"><i class="fas fa-history me-2 text-primary"></i> My Order History</h4>
+            <div class="table-container shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="py-3">Order ID</th>
+                                <th class="py-3">Date</th>
+                                <th class="py-3">Total Amount</th>
+                                <th class="py-3">Payment</th>
+                                <th class="py-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr>
+                                <td class="fw-bold text-primary">#{{ order.id }}</td>
+                                <td>{{ order.created_at|date:"d M, Y" }}</td>
+                                <td class="fw-bold">৳{{ order.total_price }}</td>
+                                <td>
+                                    {% if order.is_paid %}
+                                        <span class="badge bg-success-subtle text-success border border-success status-badge">Paid</span>
+                                    {% else %}
+                                        <span class="badge bg-danger-subtle text-danger border border-danger status-badge">Unpaid</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if order.status == 'Pending' %}
+                                        <span class="badge bg-warning text-dark status-badge">⏳ Pending</span>
+                                    {% elif order.status == 'Shipped' %}
+                                        <span class="badge bg-primary text-white status-badge">🚚 Shipped</span>
+                                    {% elif order.status == 'Delivered' %}
+                                        <span class="badge bg-success text-white status-badge">✅ Delivered</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary text-white status-badge">❌ Cancelled</span>
+                                    {% endif %}
+                                    <div class="mt-1"><small class="text-muted">Updated: {{ order.updated_at|timesince }} ago</small></div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-folder-open fa-3x mb-3 d-block opacity-25"></i>
+                                    You have no orders yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fas fa-arrow-left me-2"></i> Back to Home
+        </a>
+    </div>
+</div>
+{% endblock %}
